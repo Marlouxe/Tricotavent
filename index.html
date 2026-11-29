@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Une petite surprise 🧶</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧶</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ 1. ACCUEIL ============ -->
+  <section class="ecran actif" id="accueil">
+    <div class="centre">
+      <p class="petit-mot">psst…</p>
+      <h1>Prêtes pour votre surprise&nbsp;?</h1>
+      <p class="sous-titre">J'espère qu'elle va pas trop vous déplaire…</p>
+      <button class="bouton-dingo" id="go-dingo">aller go dingo</button>
+    </div>
+  </section>
+
+  <!-- ============ 2. INTRO ============ -->
+  <section class="ecran" id="intro">
+    <div class="carte carte-intro">
+      <p class="etiquette">Objectif</p>
+      <h2>Se remettre (ou se mettre) au tricot 🧶</h2>
+      <p>
+        Vous êtes trop fortes. Vous bossez énormément, et franchement, chapeau.
+        Mais des fois il faut savoir prendre des pauses, pour pas finir en thérapie…
+      </p>
+      <p>
+        Alors plutôt que de scroller pendant des heures ou de lancer une énième partie
+        de Brawl Stars, il est temps de faire quelque chose de vos mains&nbsp;!
+      </p>
+      <p>
+        À la base, je voulais vous faire un joli calendrier de l'Avent pour Noël 🎄
+        Mais en vous connaissant, vous alliez faire une étape un jour, deux un autre,
+        en oublier un… Donc j'ai fait en sorte que vous soyez libres d'avancer quand
+        ça vous chante. Par contre, j'ai rajouté un peu de compétition… 😏
+      </p>
+      <div class="budget">
+        <p class="budget-titre">💸 Côté budget</p>
+        <p>
+          Vu la quantité de laine que Lou cache sous son lit, pour l'instant il vous faut juste…
+          <strong>2&nbsp;€ chez Action</strong> pour des aiguilles&nbsp;!
+        </p>
+        <p class="discret">
+          Pas besoin d'acheter une boîte chacune&nbsp;: un seul tube fera très bien l'affaire.
+        </p>
+      </div>
+      <p class="manuscrit">alors c'est parti !</p>
+      <button class="bouton" id="vers-choix">C'est parti →</button>
+    </div>
+  </section>
+
+  <!-- ============ 3. CHOIX DE LA COPINE ============ -->
+  <section class="ecran" id="choix">
+    <div class="centre large">
+      <h2>Qui tricote aujourd'hui&nbsp;?</h2>
+      <p class="sous-titre">Clique sur ton prénom pour suivre ta progression.</p>
+      <div class="duo" id="duo"></div>
+      <p class="compet" id="compet"></p>
+    </div>
+  </section>
+
+  <!-- ============ 4. PAGE PERSO ============ -->
+  <section class="ecran" id="perso">
+   <div class="perso-layout">
+    <nav class="menu-perso" aria-label="Menu">
+      <p class="menu-qui" id="menu-qui"></p>
+      <button class="menu-item actif" data-vue="progression">🧶 <span>Ma progression</span></button>
+      <button class="menu-item" data-vue="abreviations">📖 <span>Abréviations</span></button>
+      <button class="menu-item menu-retour" id="retour">← <span>changer de tricoteuse</span></button>
+    </nav>
+
+    <div class="page-perso">
+      <header class="entete-perso">
+        <div class="titre-perso">
+          <h2 id="perso-nom">Coucou</h2>
+          <span class="badge-niveau" id="perso-niveau">Niveau 0</span>
+        </div>
+        <button class="lien-info" id="revoir-info" title="Comment marche la sauvegarde ?">💾 comment ça marche ?</button>
+      </header>
+
+      <!-- ===== Vue : abréviations ===== -->
+      <div class="vue" id="vue-abreviations" hidden>
+        <div class="bloc">
+          <div class="bloc-titre">
+            <span class="numero">📖</span>
+            <div>
+              <h3>Les abréviations</h3>
+              <p class="discret">Le petit dico pour décoder les patrons, en français et en anglais.</p>
+            </div>
+          </div>
+          <input type="search" class="recherche" id="recherche-abrev" placeholder="Chercher (ex : ssk, envers, purl…)" />
+          <table class="table-abrev">
+            <thead>
+              <tr><th>Abréviation</th><th>En français</th><th>En anglais</th></tr>
+            </thead>
+            <tbody id="liste-abrev"></tbody>
+          </table>
+          <p class="discret" id="abrev-vide" hidden>Rien trouvé 🤷‍♀️</p>
+        </div>
+      </div>
+
+      <!-- ===== Vue : progression ===== -->
+      <div class="vue" id="vue-progression">
+      <div class="rivale" id="rivale"></div>
+
+      <!-- Étape 1 : les bases -->
+      <div class="bloc">
+        <div class="bloc-titre">
+          <span class="numero">1</span>
+          <div>
+            <h3>Les bases</h3>
+            <p class="discret">Regarde la vidéo, entraîne-toi, puis coche quand c'est bon.</p>
+          </div>
+        </div>
+        <div class="progression">
+          <div class="barre"><div class="remplissage" id="barre-remplissage"></div></div>
+          <span id="compteur">0 / 0</span>
+        </div>
+        <ul class="checklist" id="checklist"></ul>
+      </div>
+
+      <!-- Méga boss -->
+      <div class="bloc boss verrouille" id="boss">
+        <div class="cadenas" id="boss-cadenas">
+          <span class="gros-emoji">🔒</span>
+          <p><strong>Méga boss verrouillé</strong></p>
+          <p class="discret">Coche toutes les bases pour le débloquer…</p>
+        </div>
+        <div class="boss-contenu" id="boss-contenu" hidden>
+          <p class="etiquette rose">👑 Méga boss du tuto</p>
+          <h3 id="boss-titre"></h3>
+          <div class="boss-grille">
+            <div>
+              <p id="boss-texte"></p>
+              <div class="video" id="boss-video"></div>
+            </div>
+            <div class="carre-zone">
+              <div class="carre" id="carre" aria-label="Carré 10 par 10 avec un cœur"></div>
+              <button class="bouton-petit" id="retourner">↻ voir l'autre côté</button>
+              <p class="discret centre-texte" id="cote">côté endroit</p>
+            </div>
+          </div>
+          <label class="case-boss">
+            <input type="checkbox" id="boss-check" />
+            <span>J'ai fini mon carré cœur&nbsp;!</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Niveau 1 débloqué -->
+      <div class="bloc niveau1" id="niveau1" hidden>
+        <p class="etiquette">🎁 Projet débloqué</p>
+        <h3><span id="niv1-nom"></span> passe au niveau 1&nbsp;!</h3>
+        <p>
+          Tu débloques ton tout premier projet personnalisé, créé à l'aide de mes algorithmes…
+          <strong>le bonnet&nbsp;!</strong>
+        </p>
+        <p class="discret">Il arrive très bientôt ici. Patience 😌</p>
+      </div>
+      </div><!-- fin vue progression -->
+    </div>
+   </div>
+  </section>
+
+  <!-- ============ MODALE INFO SAUVEGARDE ============ -->
+  <div class="voile" id="modale" hidden>
+    <div class="modale" role="dialog" aria-modal="true" aria-labelledby="modale-titre">
+      <p class="gros-emoji">💾</p>
+      <h3 id="modale-titre">Petite info avant de commencer</h3>
+      <p>
+        Ta progression est enregistrée <strong>en ligne</strong>&nbsp;: tu la retrouves
+        sur ton PC comme sur ton téléphone, rien à refaire.
+      </p>
+      <p>
+        Et… ta copine voit ta progression en direct 👀 (et toi la sienne).
+        Que la compet commence&nbsp;!
+      </p>
+      <p class="discret">
+        ⚠️ Vérifie bien que tu es sur <strong id="modale-nom">ton prénom</strong> avant de cocher,
+        sinon tu coches les cases de ta copine 😅
+      </p>
+      <button class="bouton" id="modale-ok">Compris, on y va&nbsp;!</button>
+    </div>
+  </div>
+
+  <div class="etoiles" id="etoiles" aria-hidden="true"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <p class="statut" id="statut"></p>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
