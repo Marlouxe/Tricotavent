@@ -28,7 +28,7 @@ const CONFIG = {
   bases: [
     {
       id: "montage",
-      titre: "Monter les mailles",
+      titre: "Monter les mailles (Cast On)",
       texte: "La base de la base : poser tes toutes premières mailles sur l'aiguille.",
       consignes: [
         "Laisse une longue queue de fil : environ 3 fois la largeur de ton futur tricot (pour 20 mailles, compte une soixantaine de centimètres).",
@@ -44,9 +44,9 @@ const CONFIG = {
     {
       id: "endroit",
       titre: "La maille endroit",
-      texte: "LE point star. Une fois que tu l'as dans les doigts, tu peux déjà faire une écharpe.",
+      texte: "LE point de base. Une fois que tu l'as dans les doigts, tu peux déjà faire une écharpe.",
       consignes: [
-        "L'aiguille pleine dans la main gauche, l'aiguille vide dans la main droite. Le fil reste derrière le tricot.",
+        "L'aiguille avec tes mailles montées dans la main gauche, l'aiguille vide dans la main droite. Le fil reste derrière le tricot.",
         "Pique l'aiguille droite dans la première maille, de gauche à droite, par devant : l'aiguille droite passe derrière la gauche.",
         "Enroule le fil autour de l'aiguille droite, de l'arrière vers l'avant.",
         "Ramène ce fil à travers la maille, vers toi.",
@@ -77,7 +77,6 @@ const CONFIG = {
       titre: "Le point jersey",
       texte: "Ton premier vrai point ! Tu combines tout ce que tu viens d'apprendre.",
       consignes: [
-        "Monte une vingtaine de mailles.",
         "Rang 1 : tricote tout le rang à l'endroit.",
         "Rang 2 : tricote tout le rang à l'envers.",
         "Recommence ces 2 rangs pendant 6 à 7 rangs (ou plus si tu es lancée).",
