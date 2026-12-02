@@ -97,7 +97,7 @@ const CONFIG = {
         "Tricote-le à l'endroit, normalement, par le brin de devant : tu as une maille en plus !",
       ],
       astuce: "Le brin soulevé se torsade en le tricotant : c'est normal, c'est justement ce qui évite le trou.",
-      schemas: [],
+      schemas: ["images/aug-droite-m1r.webp"],
       video: "https://www.youtube.com/watch?v=gFoXE7LcDQk",
     },
     {
@@ -111,7 +111,7 @@ const CONFIG = {
         "Tricote-le à l'endroit par le brin arrière : pique derrière l'aiguille gauche.",
       ],
       astuce: "Le truc pour ne pas confondre : droite = on soulève par derrière et on tricote normal ; gauche = on soulève par devant et on tricote par derrière.",
-      schemas: [],
+      schemas: ["images/aug-gauche-m1l.webp"],
       video: "https://www.youtube.com/watch?v=3JFTEbe2Nx8",
     },
     {
