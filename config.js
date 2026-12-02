@@ -75,7 +75,7 @@ const CONFIG = {
     {
       id: "couleur",
       titre: "Changer de couleur",
-      texte: "Passer d'une couleur à l'autre proprement. Indispensable pour le méga boss… et pour le bonnet !",
+      texte: "Passer d'une couleur à l'autre proprement. Indispensable pour le méga boss…  !",
       consignes: [
         "Change de couleur au début d'un rang : c'est le plus simple pour commencer.",
         "Laisse pendre l'ancien fil derrière le tricot (une quinzaine de centimètres), sans le couper s'il resservira plus tard.",
@@ -152,7 +152,7 @@ const CONFIG = {
         "Tricote-les ensemble, comme si c'était une seule maille.",
         "Il te reste 1 maille au lieu de 2 !",
       ],
-      astuce: "Dans le bonnet, on fait un SSK d'un côté du marqueur et un « 2 ensemble » de l'autre : les diminutions sont symétriques.",
+      astuce: "Quand on diminue des deux côtés d'un marqueur, on fait un SSK d'un côté et un « 2 ensemble » de l'autre : les diminutions sont symétriques.",
       schemas: [],
       video: "https://www.youtube.com/watch?v=H6vSFWi1Apw",
     },
@@ -205,7 +205,7 @@ const CONFIG = {
   /* Page "Les points" : l'abécédaire des points.
      - technique : consignes valables dans tous les cas (facultatif)
      - enRangs : quand on tricote en aller-retour (aiguilles droites)
-     - enRond  : quand on tricote en rond (aiguille circulaire, comme le bonnet)
+     - enRond  : quand on tricote en rond (aiguille circulaire)
      - motif   : le dessin vu côté endroit. "v" = maille endroit, "-" = maille envers,
                  "c" = maille endroit dans la 2e couleur
      - cle     : (facultatif) le mot qui sert à ranger le point par ordre alphabétique */
@@ -219,7 +219,7 @@ const CONFIG = {
         "Tous les rangs : *1 maille endroit, 1 maille envers*, répète jusqu'au bout.",
       ],
       enRond: ["Tous les tours : *1 maille endroit, 1 maille envers*."],
-      usage: "Les bords de bonnet, les poignets, les cols : tout ce qui doit bien serrer.",
+      usage: "Les bords, les poignets, les cols : tout ce qui doit bien serrer.",
       astuce: "Tricote les mailles comme elles se présentent : une maille endroit face à toi → tu la tricotes à l'endroit, une maille envers → à l'envers.",
       motif: ["v-v-v-v-", "v-v-v-v-", "v-v-v-v-", "v-v-v-v-", "v-v-v-v-", "v-v-v-v-"],
     },
@@ -232,7 +232,7 @@ const CONFIG = {
         "Tous les rangs : *2 mailles endroit, 2 mailles envers*, répète jusqu'au bout.",
       ],
       enRond: ["Tous les tours : *2 mailles endroit, 2 mailles envers*."],
-      usage: "Les bords de bonnet et de pull, les chaussettes.",
+      usage: "Les bords de pull, les poignets, les chaussettes.",
       motif: ["vv--vv--", "vv--vv--", "vv--vv--", "vv--vv--", "vv--vv--", "vv--vv--"],
     },
     {
@@ -260,7 +260,7 @@ const CONFIG = {
         "Recommence ces 2 rangs.",
       ],
       enRond: ["Tous les tours à l'endroit : en rond, tu ne retournes jamais ton tricot."],
-      usage: "Les pulls, les bonnets, à peu près tout.",
+      usage: "Les pulls, les écharpes, à peu près tout.",
       astuce: "Le jersey a tendance à rouler sur les bords : c'est pour ça qu'on commence souvent par des côtes.",
       motif: ["vvvvvvvv", "vvvvvvvv", "vvvvvvvv", "vvvvvvvv", "vvvvvvvv", "vvvvvvvv"],
     },
@@ -319,7 +319,7 @@ const CONFIG = {
         "Pour la maille endroit, les deux fils passent derrière. Pour la maille envers, les deux fils passent devant.",
         "Tu tricotes la maille endroit avec la couleur du motif, puis la maille envers avec l'autre couleur.",
       ],
-      usage: "Ton méga boss… et le bonnet !",
+      usage: "Ton méga boss !",
       astuce: "Les deux fils changent de côté ensemble à chaque maille : prends ton temps au début.",
       motif: ["vvvvvvvv", "vccvvccv", "cccccccc", "cccccccc", "vccccccv", "vvccccvv", "vvvccvvv"],
     },
@@ -330,7 +330,7 @@ const CONFIG = {
     texte:
       "Ton mini projet : un carré en pixels de 10 × 10 avec un cœur dessus, " +
       "tricoté en double avec deux couleurs. Le motif apparaît des deux côtés, en inversé. " +
-      "C'est LA technique du bonnet, alors si tu passes ce boss, tu es prête.",
+      "Si tu passes ce boss, tu peux être fière de toi.",
     video: "",
   },
 };
