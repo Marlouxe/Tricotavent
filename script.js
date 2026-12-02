@@ -602,7 +602,7 @@ function dessinerPoints() {
   });
 }
 
-// mini-diagramme : "v" = V, "-" = bosse, "c" = V de la 2e couleur
+// mini-diagramme : "v" = maille endroit, "-" = maille envers, "c" = maille endroit 2e couleur
 function dessinerMotif(lignes, nom) {
   const fig = document.createElement("figure");
   fig.className = "motif";

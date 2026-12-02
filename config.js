@@ -68,7 +68,7 @@ const CONFIG = {
         "Ramène ce fil à travers la maille, vers l'arrière.",
         "Fais glisser l'ancienne maille hors de l'aiguille gauche.",
       ],
-      astuce: "Une maille envers, c'est une maille endroit vue de l'autre côté : elle forme une petite bosse.",
+      astuce: "Une maille envers, c'est une maille endroit vue de l'autre côté : retourne ton tricot, tes mailles endroit deviennent des mailles envers.",
       schemas: [],
       video: "https://www.youtube.com/watch?v=h1xVODUl-Rg",
     },
@@ -81,7 +81,7 @@ const CONFIG = {
         "Rang 2 : tricote tout le rang à l'envers.",
         "Recommence ces 2 rangs pendant 6 à 7 rangs (ou plus si tu es lancée).",
       ],
-      astuce: "Côté endroit tu vois des petits V ✌️, côté envers des petites vagues. Perdue ? Si les V sont face à toi, tu tricotes à l'endroit.",
+      astuce: "D'un côté tu ne vois que des mailles endroit, de l'autre que des mailles envers. Perdue ? Si ce sont des mailles endroit face à toi, tu tricotes à l'endroit.",
       schemas: [],
       video: null,
     },
@@ -154,6 +154,22 @@ const CONFIG = {
       schemas: [],
       video: "https://www.youtube.com/watch?v=NvTl9Z9tOqQ",
     },
+    {
+      id: "couleur",
+      titre: "Changer de couleur",
+      texte: "Passer d'une couleur à l'autre proprement. Indispensable pour le méga boss… et pour le bonnet !",
+      consignes: [
+        "Change de couleur au début d'un rang : c'est le plus simple pour commencer.",
+        "Laisse pendre l'ancien fil derrière le tricot (une quinzaine de centimètres), sans le couper s'il resservira plus tard.",
+        "Prends le nouveau fil en laissant aussi une queue d'une quinzaine de centimètres.",
+        "Tricote la première maille avec la nouvelle couleur, puis tire doucement sur les deux queues pour resserrer.",
+        "Continue le rang avec la nouvelle couleur.",
+        "À la fin, rentre les queues de fil à l'aiguille à laine, sur l'envers, dans des mailles de la même couleur.",
+      ],
+      astuce: "Pas de nœud ! Il ferait une surépaisseur et finirait par se voir. Les fils rentrés à l'aiguille suffisent largement à tout tenir.",
+      schemas: [],
+      video: "https://www.youtube.com/watch?v=7sp4ZrgwxbI",
+    },
   ],
 
   // Page "Abréviations" : [abréviation, nom en français, nom en anglais]
@@ -190,8 +206,8 @@ const CONFIG = {
      - technique : consignes valables dans tous les cas (facultatif)
      - enRangs : quand on tricote en aller-retour (aiguilles droites)
      - enRond  : quand on tricote en rond (aiguille circulaire, comme le bonnet)
-     - motif   : le dessin vu côté endroit. "v" = maille qui fait un V, "-" = petite bosse,
-                 "c" = un V dans la 2e couleur
+     - motif   : le dessin vu côté endroit. "v" = maille endroit, "-" = maille envers,
+                 "c" = maille endroit dans la 2e couleur
      - cle     : (facultatif) le mot qui sert à ranger le point par ordre alphabétique */
   points: [
     {
@@ -204,7 +220,7 @@ const CONFIG = {
       ],
       enRond: ["Tous les tours : *1 maille endroit, 1 maille envers*."],
       usage: "Les bords de bonnet, les poignets, les cols : tout ce qui doit bien serrer.",
-      astuce: "Tricote les mailles comme elles se présentent : un V devant toi → endroit, une bosse → envers.",
+      astuce: "Tricote les mailles comme elles se présentent : une maille endroit face à toi → tu la tricotes à l'endroit, une maille envers → à l'envers.",
       motif: ["v-v-v-v-", "v-v-v-v-", "v-v-v-v-", "v-v-v-v-", "v-v-v-v-", "v-v-v-v-"],
     },
     {
@@ -237,7 +253,7 @@ const CONFIG = {
     {
       nom: "Jersey",
       anglais: "Stockinette stitch",
-      resume: "LE point classique : des petits V bien alignés d'un côté, des vagues de l'autre.",
+      resume: "LE point classique : que des mailles endroit d'un côté, que des mailles envers de l'autre.",
       enRangs: [
         "Rang 1 : tout à l'endroit.",
         "Rang 2 : tout à l'envers.",
@@ -251,7 +267,7 @@ const CONFIG = {
     {
       nom: "Jersey envers",
       anglais: "Reverse stockinette",
-      resume: "C'est simplement l'autre côté du jersey : que des petites bosses.",
+      resume: "C'est simplement l'autre côté du jersey : on ne voit que des mailles envers.",
       enRangs: [
         "Rang 1 : tout à l'envers.",
         "Rang 2 : tout à l'endroit.",
@@ -291,7 +307,7 @@ const CONFIG = {
         "Tour 2 : *1 envers, 1 endroit* (on décale).",
       ],
       usage: "Les bordures, les cols, les sacs : ça ne roule pas et c'est joli des deux côtés.",
-      astuce: "Le contraire des côtes : sur un V tu tricotes à l'envers, sur une bosse à l'endroit.",
+      astuce: "Le contraire des côtes : sur une maille endroit tu tricotes à l'envers, sur une maille envers tu tricotes à l'endroit.",
       motif: ["v-v-v-v-", "-v-v-v-v", "v-v-v-v-", "-v-v-v-v", "v-v-v-v-", "-v-v-v-v"],
     },
     {
