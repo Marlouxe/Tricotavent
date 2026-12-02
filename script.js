@@ -252,7 +252,7 @@ function remplirVideo(conteneur, lien, titre) {
   conteneur.dataset.pret = "1";
   const id = idYoutube(lien);
   if (!id) {
-    conteneur.innerHTML = `<div class="bientot">🎬<br>Vidéo bientôt dispo…<br><span class="discret">je suis en train de la tourner !</span></div>`;
+    conteneur.innerHTML = `<div class="bientot">🎬<br>Vidéo bientôt dispo…</div>`;
     return;
   }
   const f = document.createElement("iframe");
@@ -263,6 +263,67 @@ function remplirVideo(conteneur, lien, titre) {
   f.allowFullscreen = true;
   f.referrerPolicy = "strict-origin-when-cross-origin";
   conteneur.appendChild(f);
+
+  // lien de secours si la vidéo ne veut pas s'afficher
+  const secours = document.createElement("a");
+  secours.className = "lien-youtube";
+  secours.href = `https://www.youtube.com/watch?v=${id}`;
+  secours.target = "_blank";
+  secours.rel = "noopener";
+  secours.textContent = "▶ ouvrir la vidéo sur YouTube";
+  conteneur.after(secours);
+}
+
+/* ---------- Consignes, astuce et schémas d'une étape ---------- */
+function remplirDetail(detail, etape) {
+  const intro = document.createElement("p");
+  intro.className = "etape-intro";
+  intro.textContent = etape.texte;
+  detail.appendChild(intro);
+
+  if (etape.consignes?.length) {
+    const titre = document.createElement("p");
+    titre.className = "etape-sous-titre";
+    titre.textContent = "📝 Comment on fait";
+    const ol = document.createElement("ol");
+    ol.className = "consignes";
+    etape.consignes.forEach((c) => {
+      const li = document.createElement("li");
+      li.textContent = c;
+      ol.appendChild(li);
+    });
+    detail.append(titre, ol);
+  }
+
+  if (etape.astuce) {
+    const a = document.createElement("p");
+    a.className = "astuce";
+    a.textContent = `💡 ${etape.astuce}`;
+    detail.appendChild(a);
+  }
+
+  if (etape.schemas?.length) {
+    const zone = document.createElement("div");
+    zone.className = "schemas";
+    etape.schemas.forEach((src, i) => {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `Schéma ${i + 1} : ${etape.titre}`;
+      img.loading = "lazy";
+      zone.appendChild(img);
+    });
+    detail.appendChild(zone);
+  }
+
+  if (etape.video !== null) {
+    const titre = document.createElement("p");
+    titre.className = "etape-sous-titre";
+    titre.textContent = "🎬 En vidéo";
+    const v = document.createElement("div");
+    v.className = "video";
+    detail.append(titre, v);
+    remplirVideo(v, etape.video, etape.titre);
+  }
 }
 
 /* ---------- Écran de choix ---------- */
@@ -331,23 +392,19 @@ function dessinerPerso() {
           <input type="checkbox" id="${idCase}" ${p.bases[etape.id] ? "checked" : ""} />
           <span class="etape-titre"></span>
         </label>
-        <button class="ouvrir-video" aria-expanded="false">▶ vidéo</button>
+        <button class="ouvrir-video" aria-expanded="false">▶ voir</button>
       </div>
-      <div class="etape-detail" hidden>
-        <p></p>
-        <div class="video"></div>
-      </div>`;
+      <div class="etape-detail" hidden></div>`;
     li.querySelector(".etape-titre").textContent = etape.titre;
-    li.querySelector(".etape-detail p").textContent = etape.texte;
 
     const bouton = li.querySelector(".ouvrir-video");
     const detail = li.querySelector(".etape-detail");
     bouton.addEventListener("click", () => {
       const ouvert = detail.hidden;
+      if (ouvert && !detail.childElementCount) remplirDetail(detail, etape);
       detail.hidden = !ouvert;
       bouton.setAttribute("aria-expanded", String(ouvert));
-      bouton.textContent = ouvert ? "▲ fermer" : "▶ vidéo";
-      if (ouvert) remplirVideo(li.querySelector(".video"), etape.video, etape.titre);
+      bouton.textContent = ouvert ? "▲ fermer" : "▶ voir";
     });
 
     li.querySelector("input").addEventListener("change", (e) => cocherBase(etape.id, e.target));

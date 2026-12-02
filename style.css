@@ -372,6 +372,71 @@ input[type="checkbox"]:checked::after { transform: rotate(45deg) scale(1); }
 }
 .etape-detail { padding: 0 16px 16px 60px; }
 .etape-detail p { color: var(--encre-douce); margin-bottom: 12px; }
+.etape-detail .etape-intro { font-style: italic; }
+.etape-detail .etape-sous-titre {
+  margin: 16px 0 8px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  color: var(--encre);
+}
+.consignes {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  counter-reset: consigne;
+  display: grid;
+  gap: 8px;
+}
+.consignes li {
+  position: relative;
+  padding-left: 36px;
+  counter-increment: consigne;
+}
+.consignes li::before {
+  content: counter(consigne);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--blanc);
+  background: var(--rose);
+  border-radius: 50%;
+}
+.etape-detail .astuce {
+  padding: 12px 16px;
+  color: var(--encre);
+  background: #fff4f9;
+  border-left: 4px solid var(--rose);
+  border-radius: 10px;
+}
+.schemas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.schemas img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 2px solid var(--creme-fonce);
+  background: var(--blanc);
+}
+.lien-youtube {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--lilas);
+  text-decoration: none;
+}
+.lien-youtube:hover { text-decoration: underline; }
 
 .video {
   position: relative;
