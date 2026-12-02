@@ -322,14 +322,17 @@ button:focus-visible, input:focus-visible {
   gap: 14px;
   padding: 14px 16px;
 }
-.etape-ligne label {
+.etape-titre {
   flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  cursor: pointer;
+  padding: 4px 0;
+  text-align: left;
   font-weight: 700;
+  color: var(--encre);
+  background: none;
+  border: none;
+  cursor: pointer;
 }
+.etape-titre:hover { color: var(--rose-fonce); }
 .etape.faite .etape-titre { text-decoration: line-through; text-decoration-color: var(--rose); text-decoration-thickness: 2px; color: var(--encre-douce); }
 
 /* case à cocher maison */
@@ -781,7 +784,7 @@ input[type="checkbox"]:checked::after { transform: rotate(45deg) scale(1); }
   .copine .prenom { font-size: 1.6rem; }
   .bloc { padding: 20px 16px; }
   .etape-ligne { flex-wrap: wrap; row-gap: 6px; }
-  .etape-ligne label { flex-basis: 100%; }
+  .etape-ligne .etape-titre { flex: 1 1 calc(100% - 44px); }
   .ouvrir-video { margin-left: 44px; }
   .etape-detail { padding: 0 12px 14px; }
   .boss-grille { grid-template-columns: 1fr; }

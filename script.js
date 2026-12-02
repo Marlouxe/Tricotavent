@@ -388,24 +388,28 @@ function dessinerPerso() {
     const idCase = `case-${etape.id}`;
     li.innerHTML = `
       <div class="etape-ligne">
-        <label for="${idCase}">
-          <input type="checkbox" id="${idCase}" ${p.bases[etape.id] ? "checked" : ""} />
-          <span class="etape-titre"></span>
-        </label>
+        <input type="checkbox" id="${idCase}" ${p.bases[etape.id] ? "checked" : ""} />
+        <button class="etape-titre" aria-expanded="false"></button>
         <button class="ouvrir-video" aria-expanded="false">▶ voir</button>
       </div>
       <div class="etape-detail" hidden></div>`;
     li.querySelector(".etape-titre").textContent = etape.titre;
+    li.querySelector("input").setAttribute("aria-label", `J'ai fini : ${etape.titre}`);
 
+    // Cliquer sur le titre OU sur "voir" ouvre/ferme les consignes (ça ne coche rien)
     const bouton = li.querySelector(".ouvrir-video");
+    const titreBouton = li.querySelector(".etape-titre");
     const detail = li.querySelector(".etape-detail");
-    bouton.addEventListener("click", () => {
+    const basculer = () => {
       const ouvert = detail.hidden;
       if (ouvert && !detail.childElementCount) remplirDetail(detail, etape);
       detail.hidden = !ouvert;
       bouton.setAttribute("aria-expanded", String(ouvert));
+      titreBouton.setAttribute("aria-expanded", String(ouvert));
       bouton.textContent = ouvert ? "▲ fermer" : "▶ voir";
-    });
+    };
+    bouton.addEventListener("click", basculer);
+    titreBouton.addEventListener("click", basculer);
 
     li.querySelector("input").addEventListener("change", (e) => cocherBase(etape.id, e.target));
     liste.appendChild(li);
@@ -557,13 +561,28 @@ $("#go-dingo").addEventListener("click", (e) => {
   const [x, y] = centreDe(btn);
   btn.classList.add("boum");
   setTimeout(() => exploser(x, y, { nombre: 80 }), 180);
-  setTimeout(() => afficher("intro"), 1100);
+  setTimeout(() => {
+    // Déjà lu le petit mot sur cet appareil ? On va direct au choix.
+    if (introDejaVue()) {
+      dessinerChoix();
+      afficher("choix");
+    } else {
+      afficher("intro");
+    }
+  }, 1100);
 });
 
+function introDejaVue() {
+  try { return localStorage.getItem("tricot:v2:introVue") === "1"; } catch { return false; }
+}
+
 $("#vers-choix").addEventListener("click", () => {
+  try { localStorage.setItem("tricot:v2:introVue", "1"); } catch {}
   dessinerChoix();
   afficher("choix");
 });
+
+$("#relire-intro").addEventListener("click", () => afficher("intro"));
 
 $("#retour").addEventListener("click", () => {
   copineActive = null;
