@@ -186,6 +186,129 @@ const CONFIG = {
     ["DPN", "Aiguilles double pointe", "Double-pointed needles"],
   ],
 
+  /* Page "Les points" : l'abécédaire des points.
+     - technique : consignes valables dans tous les cas (facultatif)
+     - enRangs : quand on tricote en aller-retour (aiguilles droites)
+     - enRond  : quand on tricote en rond (aiguille circulaire, comme le bonnet)
+     - motif   : le dessin vu côté endroit. "v" = maille qui fait un V, "-" = petite bosse,
+                 "c" = un V dans la 2e couleur
+     - cle     : (facultatif) le mot qui sert à ranger le point par ordre alphabétique */
+  points: [
+    {
+      nom: "Côtes 1/1",
+      anglais: "1x1 rib",
+      resume: "Une maille endroit, une maille envers. Ça fait des petites colonnes et c'est très élastique.",
+      enRangs: [
+        "Monte un nombre pair de mailles.",
+        "Tous les rangs : *1 maille endroit, 1 maille envers*, répète jusqu'au bout.",
+      ],
+      enRond: ["Tous les tours : *1 maille endroit, 1 maille envers*."],
+      usage: "Les bords de bonnet, les poignets, les cols : tout ce qui doit bien serrer.",
+      astuce: "Tricote les mailles comme elles se présentent : un V devant toi → endroit, une bosse → envers.",
+      motif: ["v-v-v-v-", "v-v-v-v-", "v-v-v-v-", "v-v-v-v-", "v-v-v-v-", "v-v-v-v-"],
+    },
+    {
+      nom: "Côtes 2/2",
+      anglais: "2x2 rib",
+      resume: "Pareil que les côtes 1/1, mais par deux. Les colonnes sont plus marquées.",
+      enRangs: [
+        "Monte un multiple de 4 mailles (par exemple 20, 24, 28…).",
+        "Tous les rangs : *2 mailles endroit, 2 mailles envers*, répète jusqu'au bout.",
+      ],
+      enRond: ["Tous les tours : *2 mailles endroit, 2 mailles envers*."],
+      usage: "Les bords de bonnet et de pull, les chaussettes.",
+      motif: ["vv--vv--", "vv--vv--", "vv--vv--", "vv--vv--", "vv--vv--", "vv--vv--"],
+    },
+    {
+      nom: "Damier",
+      anglais: "Checkerboard / Basketweave",
+      resume: "Des petits carrés de jersey et de jersey envers, comme un échiquier.",
+      enRangs: [
+        "Monte un multiple de 8 mailles.",
+        "Rangs 1 et 3 : *4 endroit, 4 envers*.",
+        "Rangs 2 et 4 : tricote les mailles comme elles se présentent.",
+        "Rangs 5 et 7 : *4 envers, 4 endroit* (on décale).",
+        "Rangs 6 et 8 : tricote les mailles comme elles se présentent.",
+        "Recommence à partir du rang 1.",
+      ],
+      usage: "Les plaids, les coussins, les carrés d'entraînement.",
+      motif: ["vvvv----", "vvvv----", "vvvv----", "vvvv----", "----vvvv", "----vvvv", "----vvvv", "----vvvv"],
+    },
+    {
+      nom: "Jersey",
+      anglais: "Stockinette stitch",
+      resume: "LE point classique : des petits V bien alignés d'un côté, des vagues de l'autre.",
+      enRangs: [
+        "Rang 1 : tout à l'endroit.",
+        "Rang 2 : tout à l'envers.",
+        "Recommence ces 2 rangs.",
+      ],
+      enRond: ["Tous les tours à l'endroit : en rond, tu ne retournes jamais ton tricot."],
+      usage: "Les pulls, les bonnets, à peu près tout.",
+      astuce: "Le jersey a tendance à rouler sur les bords : c'est pour ça qu'on commence souvent par des côtes.",
+      motif: ["vvvvvvvv", "vvvvvvvv", "vvvvvvvv", "vvvvvvvv", "vvvvvvvv", "vvvvvvvv"],
+    },
+    {
+      nom: "Jersey envers",
+      anglais: "Reverse stockinette",
+      resume: "C'est simplement l'autre côté du jersey : que des petites bosses.",
+      enRangs: [
+        "Rang 1 : tout à l'envers.",
+        "Rang 2 : tout à l'endroit.",
+        "Recommence ces 2 rangs.",
+      ],
+      enRond: ["Tous les tours à l'envers."],
+      usage: "Faire ressortir des torsades ou des motifs en jersey.",
+      motif: ["--------", "--------", "--------", "--------", "--------", "--------"],
+    },
+    {
+      nom: "Point mousse",
+      cle: "Mousse",
+      anglais: "Garter stitch",
+      resume: "Le plus facile de tous : que des mailles endroit. Ça fait des petites vagues des deux côtés.",
+      enRangs: ["Tous les rangs à l'endroit. C'est tout !"],
+      enRond: [
+        "Tour 1 : tout à l'endroit.",
+        "Tour 2 : tout à l'envers.",
+        "Recommence ces 2 tours.",
+      ],
+      usage: "Les écharpes, les couvertures de bébé, les premiers projets.",
+      astuce: "Il ne roule pas et il est pareil des deux côtés : parfait pour débuter.",
+      motif: ["vvvvvvvv", "--------", "vvvvvvvv", "--------", "vvvvvvvv", "--------"],
+    },
+    {
+      nom: "Point de riz",
+      cle: "Riz",
+      anglais: "Seed stitch",
+      resume: "Endroit et envers en quinconce : ça fait une texture toute granuleuse, comme des grains de riz.",
+      enRangs: [
+        "Monte un nombre impair de mailles.",
+        "Tous les rangs : *1 endroit, 1 envers*, et termine par 1 endroit.",
+      ],
+      enRond: [
+        "Avec un nombre pair de mailles.",
+        "Tour 1 : *1 endroit, 1 envers*.",
+        "Tour 2 : *1 envers, 1 endroit* (on décale).",
+      ],
+      usage: "Les bordures, les cols, les sacs : ça ne roule pas et c'est joli des deux côtés.",
+      astuce: "Le contraire des côtes : sur un V tu tricotes à l'envers, sur une bosse à l'endroit.",
+      motif: ["v-v-v-v-", "-v-v-v-v", "v-v-v-v-", "-v-v-v-v", "v-v-v-v-", "-v-v-v-v"],
+    },
+    {
+      nom: "Tricot double",
+      anglais: "Double knitting",
+      resume: "Deux épaisseurs tricotées en même temps avec deux couleurs : le motif apparaît des deux côtés, en inversé.",
+      technique: [
+        "Chaque « pixel » du motif = 2 mailles sur l'aiguille : 1 maille endroit (couleur de devant) + 1 maille envers (couleur de derrière).",
+        "Pour la maille endroit, les deux fils passent derrière. Pour la maille envers, les deux fils passent devant.",
+        "Tu tricotes la maille endroit avec la couleur du motif, puis la maille envers avec l'autre couleur.",
+      ],
+      usage: "Ton méga boss… et le bonnet !",
+      astuce: "Les deux fils changent de côté ensemble à chaque maille : prends ton temps au début.",
+      motif: ["vvvvvvvv", "vccvvccv", "cccccccc", "cccccccc", "vccccccv", "vvccccvv", "vvvccvvv"],
+    },
+  ],
+
   boss: {
     titre: "Le double tricot",
     texte:

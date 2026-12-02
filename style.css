@@ -618,6 +618,95 @@ input[type="checkbox"]:checked::after { transform: rotate(45deg) scale(1); }
 .vue { display: flex; flex-direction: column; gap: 22px; }
 .vue[hidden] { display: none; }
 
+/* ================= Abécédaire des points ================= */
+.menu-item .court { display: none; }
+
+.sommaire-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.sommaire-points a {
+  padding: 6px 14px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--rose-fonce);
+  background: var(--rose-pale);
+  border-radius: 999px;
+  text-decoration: none;
+}
+.sommaire-points a:hover { background: var(--rose); color: var(--blanc); }
+
+.legende-motif {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--encre-douce);
+}
+.legende-motif .maille { width: 22px; height: 22px; margin-left: 6px; }
+
+.liste-points { display: flex; flex-direction: column; gap: 22px; }
+.carte-point { scroll-margin-top: 80px; }
+
+.point-entete {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.point-entete h3 { margin: 0; }
+.lettre {
+  flex: none;
+  width: 52px; height: 52px;
+  display: grid; place-items: center;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--blanc);
+  background: linear-gradient(135deg, var(--rose), var(--lilas));
+  border-radius: 16px;
+}
+.lettre.meme { background: var(--creme-fonce); color: var(--encre-douce); }
+.point-anglais { margin: 2px 0 0; font-size: 0.9rem; font-style: italic; color: var(--lilas); }
+
+.point-corps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 24px;
+  align-items: start;
+}
+.point-resume { font-size: 1.05rem; }
+.point-usage { color: var(--encre-douce); }
+
+.motif { margin: 0; text-align: center; }
+.motif-grille {
+  display: grid;
+  gap: 3px;
+  padding: 8px;
+  background: var(--creme);
+  border: 2px solid var(--creme-fonce);
+  border-radius: 14px;
+}
+.motif figcaption { margin-top: 6px; font-size: 0.8rem; color: var(--encre-douce); }
+
+.maille {
+  display: inline-grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 5px;
+  line-height: 1;
+}
+.maille.v { color: var(--blanc); background: var(--rose); }
+.maille.b { color: var(--blanc); background: #c9b8f5; }
+.maille.c { color: var(--blanc); background: var(--encre); }
+
 /* ================= Abréviations ================= */
 .recherche {
   width: 100%;
@@ -770,9 +859,13 @@ input[type="checkbox"]:checked::after { transform: rotate(45deg) scale(1); }
   }
   .menu-perso::-webkit-scrollbar { display: none; }
   .menu-qui { display: none; }
-  .menu-item { flex: none; gap: 6px; padding: 8px 10px; font-size: 0.88rem; border-radius: 999px; white-space: nowrap; }
-  .menu-retour { margin: 0 0 0 auto; padding: 8px 10px; border: none; border-radius: 999px; }
+  .menu-item { flex: none; gap: 5px; padding: 8px 7px; font-size: 0.86rem; border-radius: 999px; white-space: nowrap; }
+  .menu-retour { margin: 0 0 0 auto; padding: 8px 7px; border: none; border-radius: 999px; }
   .menu-retour span { display: none; }
+  .menu-item .long { display: none; }
+  .menu-item .court { display: inline; }
+  .point-corps { grid-template-columns: 1fr; }
+  .motif { order: -1; max-width: 200px; margin: 0 auto; }
 }
 
 /* ================= Mobile ================= */

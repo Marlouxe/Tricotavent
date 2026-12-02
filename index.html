@@ -72,8 +72,9 @@
    <div class="perso-layout">
     <nav class="menu-perso" aria-label="Menu">
       <p class="menu-qui" id="menu-qui"></p>
-      <button class="menu-item actif" data-vue="progression">🧶 <span>Ma progression</span></button>
-      <button class="menu-item" data-vue="abreviations">📖 <span>Abréviations</span></button>
+      <button class="menu-item actif" data-vue="progression">🧶 <span class="long">Ma progression</span><span class="court">Progression</span></button>
+      <button class="menu-item" data-vue="points">🧵 <span class="long">Les points</span><span class="court">Points</span></button>
+      <button class="menu-item" data-vue="abreviations">📖 <span class="long">Abréviations</span><span class="court">Abrév.</span></button>
       <button class="menu-item menu-retour" id="retour">← <span>changer de tricoteuse</span></button>
     </nav>
 
@@ -85,6 +86,26 @@
         </div>
         <button class="lien-info" id="revoir-info" title="Comment marche la sauvegarde ?">💾 comment ça marche ?</button>
       </header>
+
+      <!-- ===== Vue : abécédaire des points ===== -->
+      <div class="vue" id="vue-points" hidden>
+        <div class="bloc">
+          <div class="bloc-titre">
+            <span class="numero">🧵</span>
+            <div>
+              <h3>L'abécédaire des points</h3>
+              <p class="discret">Les points de base, de A à Z, avec comment les tricoter.</p>
+            </div>
+          </div>
+          <nav class="sommaire-points" id="sommaire-points" aria-label="Aller à un point"></nav>
+          <p class="legende-motif">
+            <span class="maille v">V</span> maille qui fait un V
+            <span class="maille b">–</span> petite bosse
+            <span class="maille c">V</span> 2e couleur
+          </p>
+        </div>
+        <div class="liste-points" id="liste-points"></div>
+      </div>
 
       <!-- ===== Vue : abréviations ===== -->
       <div class="vue" id="vue-abreviations" hidden>

@@ -504,7 +504,125 @@ function changerVue(nom) {
   });
   document.querySelectorAll(".vue").forEach((v) => (v.hidden = v.id !== `vue-${nom}`));
   if (nom === "abreviations") dessinerAbreviations();
+  if (nom === "points") dessinerPoints();
   window.scrollTo({ top: 0 });
+}
+
+/* ---------- Page abécédaire des points ---------- */
+function dessinerPoints() {
+  const liste = $("#liste-points");
+  if (liste.childElementCount) return; // déjà dessiné
+  const sommaire = $("#sommaire-points");
+
+  // "cle" = le mot qui sert à ranger le point (ex : "Mousse" pour "Point mousse")
+  const cle = (pt) => pt.cle || pt.nom;
+  const points = [...(CONFIG.points || [])].sort((a, b) => cle(a).localeCompare(cle(b), "fr"));
+  let lettreAvant = "";
+
+  points.forEach((pt, i) => {
+    const ancre = `point-${i}`;
+    const lettre = sansAccents(cle(pt))[0].toUpperCase();
+
+    // sommaire : une pastille par point
+    const lien = document.createElement("a");
+    lien.href = `#${ancre}`;
+    lien.textContent = pt.nom;
+    lien.addEventListener("click", (e) => {
+      e.preventDefault();
+      document.getElementById(ancre).scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    sommaire.appendChild(lien);
+
+    const carte = document.createElement("article");
+    carte.className = "bloc carte-point";
+    carte.id = ancre;
+
+    // grosse lettre seulement pour le premier point de chaque lettre
+    const badge = document.createElement("span");
+    badge.className = "lettre" + (lettre === lettreAvant ? " meme" : "");
+    badge.textContent = lettre;
+    lettreAvant = lettre;
+
+    const entete = document.createElement("div");
+    entete.className = "point-entete";
+    const titres = document.createElement("div");
+    const h = document.createElement("h3");
+    h.textContent = pt.nom;
+    const en = document.createElement("p");
+    en.className = "point-anglais";
+    en.textContent = `EN · ${pt.anglais}`;
+    titres.append(h, en);
+    entete.append(badge, titres);
+
+    const corps = document.createElement("div");
+    corps.className = "point-corps";
+
+    const texte = document.createElement("div");
+    const resume = document.createElement("p");
+    resume.className = "point-resume";
+    resume.textContent = pt.resume;
+    texte.appendChild(resume);
+
+    const bloc = (titre, lignes) => {
+      if (!lignes?.length) return;
+      const t = document.createElement("p");
+      t.className = "etape-sous-titre";
+      t.textContent = titre;
+      const ol = document.createElement("ol");
+      ol.className = "consignes";
+      lignes.forEach((l) => {
+        const li = document.createElement("li");
+        li.textContent = l;
+        ol.appendChild(li);
+      });
+      texte.append(t, ol);
+    };
+    bloc("📝 Comment on fait", pt.technique);
+    bloc("↔️ En rangs (aller-retour)", pt.enRangs);
+    bloc("🔄 En rond (aiguille circulaire)", pt.enRond);
+
+    if (pt.usage) {
+      const u = document.createElement("p");
+      u.className = "point-usage";
+      u.textContent = `🎯 Idéal pour : ${pt.usage}`;
+      texte.appendChild(u);
+    }
+    if (pt.astuce) {
+      const a = document.createElement("p");
+      a.className = "astuce";
+      a.textContent = `💡 ${pt.astuce}`;
+      texte.appendChild(a);
+    }
+
+    corps.appendChild(texte);
+    if (pt.motif?.length) corps.appendChild(dessinerMotif(pt.motif, pt.nom));
+
+    carte.append(entete, corps);
+    liste.appendChild(carte);
+  });
+}
+
+// mini-diagramme : "v" = V, "-" = bosse, "c" = V de la 2e couleur
+function dessinerMotif(lignes, nom) {
+  const fig = document.createElement("figure");
+  fig.className = "motif";
+  const grille = document.createElement("div");
+  grille.className = "motif-grille";
+  grille.style.gridTemplateColumns = `repeat(${lignes[0].length}, 1fr)`;
+  grille.setAttribute("role", "img");
+  grille.setAttribute("aria-label", `Aperçu du ${nom}`);
+  lignes.forEach((ligne) =>
+    [...ligne].forEach((c) => {
+      const m = document.createElement("span");
+      m.className = "maille " + (c === "-" ? "b" : c === "c" ? "c" : "v");
+      m.textContent = c === "-" ? "–" : "V";
+      grille.appendChild(m);
+    })
+  );
+  const leg = document.createElement("figcaption");
+  leg.textContent = "vu côté endroit";
+  fig.append(grille, leg);
+  return fig;
 }
 
 /* ---------- Page abréviations ---------- */
